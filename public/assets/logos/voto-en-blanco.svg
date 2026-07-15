@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Voto en blanco</title>
+  <rect x="18" y="24" width="84" height="72" rx="10" fill="#fff" stroke="#14844a" stroke-width="6"/>
+  <path d="M39 48h42M39 62h42M39 76h25" stroke="#b8c8bf" stroke-width="6" stroke-linecap="round"/>
+</svg>

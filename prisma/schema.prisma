@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Election {
+  id            String              @id @default(cuid())
+  slug          String              @unique
+  name          String
+  isActive      Boolean             @default(true)
+  candidates    Candidate[]
+  verifications ElectorVerification[]
+  votes         Vote[]
+  ipVoteCounters IpVoteCounter[]
+  createdAt     DateTime            @default(now())
+}
+
+model Candidate {
+  id         String   @id @default(cuid())
+  electionId String
+  name       String
+  party      String
+  logo       String
+  listOrder  Int
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  votes      Vote[]
+
+  @@unique([electionId, party])
+  @@index([electionId])
+}
+
+model ElectorVerification {
+  id         String   @id @default(cuid())
+  electionId String
+  dniHash    String
+  dni        String?  @db.VarChar(8)
+  encryptedDni String?
+  maskedDni  String
+  fullName   String
+  provider   String
+  verifiedAt DateTime @default(now())
+  consumedAt DateTime?
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  vote       Vote?
+
+  @@unique([electionId, dniHash])
+  @@index([electionId])
+}
+
+model Vote {
+  id             String              @id @default(cuid())
+  electionId     String
+  candidateId    String
+  verificationId String              @unique
+  createdAt      DateTime            @default(now())
+  election       Election            @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  candidate      Candidate           @relation(fields: [candidateId], references: [id], onDelete: Restrict)
+  verification   ElectorVerification @relation(fields: [verificationId], references: [id], onDelete: Restrict)
+
+  @@index([electionId, candidateId])
+}
+
+model IpVoteCounter {
+  id         String   @id @default(cuid())
+  electionId String
+  ipHash     String
+  voteCount  Int      @default(0)
+  updatedAt  DateTime @updatedAt
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@unique([electionId, ipHash])
+  @@index([electionId])
+}

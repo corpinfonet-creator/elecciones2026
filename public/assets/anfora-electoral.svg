@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Ánfora electoral</title>
+  <path d="M13 25h38l-3 31H16l-3-31Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M10 19h44v9H10z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M23 22h18" stroke="#132b45" stroke-width="3" stroke-linecap="round"/>
+  <path d="m24 35 6 6 11-12" fill="none" stroke="#14844a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
